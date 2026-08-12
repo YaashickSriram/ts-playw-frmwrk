@@ -1,0 +1,43 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "Node16",
+    "moduleResolution": "Node16",
+    "lib": ["ES2022", "DOM"],
+
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+
+    "paths": {
+      "@pages/*": ["./src/pages/*"],
+      "@fixtures/*": ["./src/fixtures/*"],
+      "@utils/*": ["./src/utils/*"],
+      "@data/*": ["./src/data/*"],
+      "@api/*": ["./src/api/*"]
+    },
+
+    "noEmit": true
+  },
+  "include": ["tests/**/*.ts", "src/**/*.ts", "playwright.config.ts"]
+}
+
+/*
+
+The four that matter:
+
+strict: true — non-negotiable. Without it TypeScript is decorative. This is what catches the class of error you've been hitting: wrong method names, possibly-undefined values, type mismatches. Your editor becomes the first reviewer.
+noUncheckedIndexedAccess — makes array[0] typed as T | undefined. Mildly annoying, and it prevents a whole family of "cannot read property of undefined" failures. Real production setting.
+forceConsistentCasingInFileNames — you develop on Windows (case-insensitive), CI runs Linux (case-sensitive). Import ./LoginPage when the file is loginPage.ts and it works locally, fails in CI. This catches it now.
+noEmit: true — Playwright transpiles TypeScript itself. We use tsc purely as a type checker, never to produce JavaScript.
+
+Note on paths: these aliases give you import { LoginPage } from '@pages/LoginPage' instead of '../../../src/pages/LoginPage'. Playwright's bundler resolves them natively — no extra tooling.
+
+*/
