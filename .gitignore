@@ -1,0 +1,31 @@
+﻿# Dependencies
+
+node_modules/
+
+# Environment
+
+.env
+.env.local
+
+# Playwright
+
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Build output
+
+dist/
+*.tsbuildinfo
+
+# Editor
+
+.idea/
+.vscode/
+Thumbs.db
+
+# Logs
+
+*.log*
+*npm-debug.log*

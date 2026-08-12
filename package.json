@@ -1,0 +1,14 @@
+{
+  "name": "toolshop-playwright-framework",
+  "version": "1.0.0",
+  "description": "Production-grade Playwright + TypeScript automation framework for the Toolshop application",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {},
+  "devDependencies": {
+    "@playwright/test": "1.62.1",
+    "dotenv": "17.4.2"
+  }
+}
