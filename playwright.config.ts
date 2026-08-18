@@ -1,59 +1,53 @@
-import {defineConfig, devices} from '@playwright/test'
-import {env} from "./src/config/env"
+import { defineConfig, devices } from '@playwright/test';
+import { env } from './src/config/env';
 
 export default defineConfig({
-    testDir : "./tests",
+  testDir: './tests',
 
-    //Fail the build if someone commits test.only
-    forbidOnly : !!process.env.CI,
+  //Fail the build if someone commits test.only
+  forbidOnly: !!process.env.CI,
 
-    //fullyParallel
-    fullyParallel : true,
+  //fullyParallel
+  fullyParallel: true,
 
-    //Retry on CI only - Locally a failed test should be visible, then only I can debug
-    retries : process.env.CI ? 2 : 0,
+  //Retry on CI only - Locally a failed test should be visible, then only I can debug
+  retries: process.env.CI ? 2 : 0,
 
-    // Undefined = one worker per CPU core locally. Capped on CI.
-    workers : process.env.CI ? 2 : undefined,
+  // Undefined = one worker per CPU core locally. Capped on CI.
+  workers: process.env.CI ? 2 : undefined,
 
-    //reporter
-    reporter : [
-        [
-            'html',
-            {open : 'never'},
-        ],
-        ['list']
-    ],
+  //reporter
+  reporter: [['html', { open: 'never' }], ['list']],
 
-    //timeout
-    timeout : 30_000,
+  //timeout
+  timeout: 30_000,
 
-    //expect-timeout
-    expect:{
-        //Per assertion timeout
-        timeout : 5_000
+  //expect-timeout
+  expect: {
+    //Per assertion timeout
+    timeout: 5_000,
+  },
+  use: {
+    baseURL: env.baseURL,
+
+    //Decision from the assessment
+    testIdAttribute: 'data-test',
+
+    trace: 'on',
+    screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
+
+    actionTimeout: 10_000,
+    navigationTimeout: 30_000,
+  },
+
+  projects: [
+    {
+      name: 'chromium',
+      use: { ...devices['Desktop Chrome'] },
     },
-    use :{
-        baseURL : env.baseURL,
-
-        //Decision from the assessment
-        testIdAttribute : 'data-test',
-
-        trace: 'on',
-        screenshot : 'only-on-failure',
-        video : 'retain-on-failure',
-
-        actionTimeout : 10_000,
-        navigationTimeout : 30_000,
-    },
-
-    projects : [
-        {
-            name : 'chromium',
-        use : {...devices['Desktop Chrome']}
-    }
-    ]
-})
+  ],
+});
 
 /*
 

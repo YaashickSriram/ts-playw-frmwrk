@@ -7,18 +7,33 @@
     "node": ">=20"
   },
   "scripts": {
-    "test" : "playwright test",
-    "test:headed" : "playwright test --headed",
-    "test:ui" : "playwright test --ui",
-    "test:debug":"playwright test --debug",
-    "report" : "playwright show-report",
-    "typecheck" : "tsc --noemit",
-    "codegen" : "playwright codegen https://practicesoftwaretesting.com"
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noemit",
+    "codegen": "playwright codegen https://practicesoftwaretesting.com",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "validate": "npm run typecheck && npm run lint && npm run format:check"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
     "@playwright/test": "1.62.1",
     "@types/node": "^26.2.0",
     "dotenv": "17.4.2",
-    "typescript": "7.0.2"
+    "eslint": "10.8.1",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-playwright": "2.11.0",
+    "husky": "9.1.7",
+    "init": "0.1.2",
+    "lint-staged": "17.3.0",
+    "npx": "10.2.2",
+    "prettier": "3.9.6",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.67.0"
   }
 }

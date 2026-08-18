@@ -1,15 +1,15 @@
-import * as dotenv from 'dotenv'
+import * as dotenv from 'dotenv';
 
-dotenv.config()
+dotenv.config();
 
-function required(name:string) : string{
-    const value = process.env[name]
-    if(!value){
-        throw new Error(
-            `Missing required environment variable : ${name} Copy .env.example to .env and populate it.`
-        )
-    }
-    return value
+function required(name: string): string {
+  const value = process.env[name];
+  if (!value) {
+    throw new Error(
+      `Missing required environment variable : ${name} Copy .env.example to .env and populate it.`,
+    );
+  }
+  return value;
 }
 
 export const env = {

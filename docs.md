@@ -1,3 +1,5 @@
+//Repo & Runtime Initialisation (Windows 11 / PowerShell)
+
 1.install nodejs
 check version -> pin it (.nvmrc)
 
@@ -5,7 +7,7 @@ check version -> pin it (.nvmrc)
 
 3.npx playwright install chromium (or any browser engine)
 
-4. npm install --save-exact --save-dev @playwright/test                    
+4. npm install --save-exact --save-dev @playwright/test
 
 5. npm install --save-exact --save-dev dotenv
 
@@ -24,24 +26,24 @@ check version -> pin it (.nvmrc)
 12.Create ts.config.json file - Add the essential configs - paths, casing convertions, strict : true
 
 13.Create scr folder --> config folder --> env.ts
- import dotenv and call dotenv.config()
- write a function (string typed) which accepts a string "name"
- logic : a constant "value" stores the values pulled from .env (process.env[name])
- conditioning if value is empty (not at the .env but at the required(string)) should throw an error "`Missing required environment variable: ${name}. ` +
-      `Copy .env.example to .env and populate it.`"
- return the value -> end of function
- create a const variable env export --> create an object by calling the required function from the env variables ({baseURL : required('BaseURL')....}) ---> export this as const
+import dotenv and call dotenv.config()
+write a function (string typed) which accepts a string "name"
+logic : a constant "value" stores the values pulled from .env (process.env[name])
+conditioning if value is empty (not at the .env but at the required(string)) should throw an error "`Missing required environment variable: ${name}. ` +
+`Copy .env.example to .env and populate it.`"
+return the value -> end of function
+create a const variable env export --> create an object by calling the required function from the env variables ({baseURL : required('BaseURL')....}) ---> export this as const
 
 14. Create (or modify) playwright.config.ts
-      import -> defineConfig and device from @playwright/test
-      import -> env from the env.ts created in src folder
+    import -> defineConfig and device from @playwright/test
+    import -> env from the env.ts created in src folder
 
-      call the defineConfig function which accepts the an object as its params -> inside the object create all the
-      required configs (testdir, retries, forbidOnly, screenshots, retain-on-fails, workers, parallel and more...)
-      export this as default
+    call the defineConfig function which accepts the an object as its params -> inside the object create all the
+    required configs (testdir, retries, forbidOnly, screenshots, retain-on-fails, workers, parallel and more...)
+    export this as default
 
 15. Now modify package.json's script object :
-   "scripts": {
+    "scripts": {
     "test": "playwright test",
     "test:headed": "playwright test --headed",
     "test:ui": "playwright test --ui",
@@ -49,17 +51,52 @@ check version -> pin it (.nvmrc)
     "report": "playwright show-report",
     "typecheck": "tsc --noEmit",
     "codegen": "playwright codegen https://practicesoftwaretesting.com"
-  },
+    },
 
-  Objective : defines commands to run the scripts instead of raw playwright commands
+Objective : defines commands to run the scripts instead of raw playwright commands
 
-  Two you'll live in:
+Two you'll live in:
 
-   npm run typecheck — run this before running tests. Catches the whole class of errors we've discussed, in about two seconds, without launching a browser.
-   npm run test:ui — Playwright's UI mode. Time-travel debugging, live locator picker, watch mode. It's the best learning tool in the ecosystem and I want you using it from Step 7 onward.
+npm run typecheck — run this before running tests. Catches the whole class of errors we've discussed, in about two seconds, without launching a browser.
+npm run test:ui — Playwright's UI mode. Time-travel debugging, live locator picker, watch mode. It's the best learning tool in the ecosystem and I want you using it from Step 7 onward.
 
 16. Dry run a simple test to check the scripts config
     -create a tests folder with a test file named "smoke.spec.ts"
     - create simple tests aligning with script configs/ playwright.config.ts(baseURl, testIDattribute)
-    -Run the following : npm run typecheck, npm test, npm run report
+      -Run the following : npm run typecheck, npm test, npm run report
+
+17. Test the dry run - with 3 scens
+
+- from playwright.comfig.ts : comment the testIDattribute, so that the test fails.
+- Run trace viewer : npx playwright show-trace test-results\failing-test\trace.zip (to explore)
+- change the .env file name to ".env.bak" the error from the env.ts will popup : becasue env is not resolving to get the baseURL as the filename is wrong
+
+// Tooling Hygiene & Folder Architecture
+
+1. Install - Eslint : This catches most of the playwright errors. Installing it is like getting a code review from them for free. (NOT LIKE TYPESCRIPT THIS CORRECTS LOGIC AS WELL) - npm install --save-exact --save-dev eslint @eslint/js typescript-eslint eslint-plugin-playwright prettier eslint-config-prettier
+
+2.Eslint configs are built in file named "eslint.config.mjs" - Implementation done and learning skipped (priority low)
+
+3.prettier configs are built in file named ".prettier.json" and "prettier,json"- Implementation done and learning skipped (priority low)
+
+4.package.json is added with Eslint and prettier configs in script
+
+5.Create the folder structure -> src -> api, configs, pages/components, utils, data, fixtures | tests -> ui, api | docs -> empty yet
+
+src/
+  pages/          Page objects — one per page, behaviour only
+    components/   Reusable UI pieces (header, nav, cart widget)
+  api/            API client layer — request builders, typed responses
+  fixtures/       Custom test fixtures — the DI layer
+  utils/          Genuinely generic helpers
+  data/           Test data builders and factories
+  config/         env.ts and friends
+tests/
+  ui/             UI specs
+  api/            API specs
+docs/
+
+6.Implement the "Pre Commit Hook" using husky and lint-staged
+  
+  
 
