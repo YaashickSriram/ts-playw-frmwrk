@@ -96,7 +96,22 @@ tests/
   api/            API specs
 docs/
 
-6.Implement the "Pre Commit Hook" using husky and lint-staged
-  
+6.Implement the "Pre Commit Hook" using husky and lint-staged | Setup Pre commit hooks -
+install husky - lint staged
+ lint-staged : identifies errors at the committed build before pushing the code to the branch
+
+Takeaway card
+
+Pattern: Automation code is production code
+
+Type-aware linting catches real bugs, not just style — no-floating-promises catches false-passing tests, the worst failure mode there is
+Formatting decided once in config, never discussed again
+src/ = framework mechanics, tests/ = intent. Keep the line sharp
+Page objects expose behaviour; tests hold assertions
+Pre-commit hooks must be fast and scoped to staged files, or they get bypassed
+Commit editor settings so the whole team gets the same feedback
+One validate script, run locally and in CI — same gate both places
+
+7. Running the first test (A dry run)-- Login with valid credentials
   
 

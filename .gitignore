@@ -22,7 +22,6 @@ dist/
 # Editor
 
 .idea/
-.vscode/
 Thumbs.db
 
 # Logs
