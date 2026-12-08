@@ -3,15 +3,15 @@ import { LoginPage } from '@pages/LoginPage'
 import {env} from '@config/env'
 
 test.describe('Customer Login', () => {
-  test('Valid Login Credentials', async ({page}) => {
-    const loginpage = new LoginPage(page)
+  test('successfully signs in with valid credentials', async ({ page }) => {
+  const loginPage = new LoginPage(page);
 
-    await loginpage.goto()
-    await loginpage.signIn(env.customer.email, env.customer.password)
+  await loginPage.goto();
+  await loginPage.signIn(env.customer.email, env.customer.password);
 
-    await expect(page).toHaveURL(/\/account/)
-    await expect(page.getByTestId('nav-menu')).toBeVisible();
-  });
+  await expect(page).toHaveURL(/\/account/);
+  await expect(loginPage.nav.userMenu).toBeVisible();
+});
 
   test('rejects invalid credentials with an error message', async ({ page }) => {
     const loginPage = new LoginPage(page);
