@@ -21,7 +21,8 @@
       "@fixtures/*": ["./src/fixtures/*"],
       "@utils/*": ["./src/utils/*"],
       "@data/*": ["./src/data/*"],
-      "@api/*": ["./src/api/*"]
+      "@api/*": ["./src/api/*"],
+      "@config/*": ["./src/config/*"],
     },
 
     "noEmit": true

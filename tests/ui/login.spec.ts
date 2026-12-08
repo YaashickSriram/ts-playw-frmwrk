@@ -1,42 +1,25 @@
-import { test, expect } from '@playwright/test';
-import { env } from '../../src/config/env';
+import {test, expect} from '@playwright/test'
+import { LoginPage } from '@pages/LoginPage'
+import {env} from '@config/env'
 
-test.describe('Customer login', () => {
-  test('successfully signs in with valid credentials', async ({ page }) => {
-    // Arrange
-    await page.goto('/auth/login');
+test.describe('Customer Login', () => {
+  test('Valid Login Credentials', async ({page}) => {
+    const loginpage = new LoginPage(page)
 
-    // Act
-    await page.getByTestId('email').fill(env.customer.email);
-    await page.getByTestId('password').fill(env.customer.password);
-    await page.getByTestId('login-submit').click();
+    await loginpage.goto()
+    await loginpage.signIn(env.customer.email, env.customer.password)
 
-    // Assert — on the page, not on extracted values
-    await expect(page).toHaveURL(/\/account/);
+    await expect(page).toHaveURL(/\/account/)
     await expect(page.getByTestId('nav-menu')).toBeVisible();
   });
 
-  test("rejects invalid credentials with an error message", async ({page}) => {
-    await page.goto('/auth/login')
+  test('rejects invalid credentials with an error message', async ({ page }) => {
+    const loginPage = new LoginPage(page);
 
-    await page.getByTestId('email').fill('no-such-user@example.invalid')
-    await page.getByTestId('password').fill('an-incorrect-password')
-    await page.getByTestId('login-submit').click()
+    await loginPage.goto();
+    await loginPage.signIn('no-such-user@example.invalid', 'definitely-wrong-password');
 
-    await expect(page.getByTestId('login-error')).toBeVisible()
-    await expect(page).toHaveURL(/\/auth\/login/)
-
-  })
-
-//   test('BROKEN: extract-then-assert', async ({ page }) => {
-//   await page.goto('/auth/login');
-//   await page.getByTestId('email').fill(env.customer.email);
-//   await page.getByTestId('password').fill(env.customer.password);
-//   await page.getByTestId('login-submit').click();
-
-//   // Extracted immediately after click — before the SPA has navigated
-//   const url = page.url();
-//   expect(url).toContain('/account');
-// });
-
-});
+    await expect(loginPage.errorMessage).toBeVisible();
+    await expect(page).toHaveURL(/\/auth\/login/);
+  });
+})

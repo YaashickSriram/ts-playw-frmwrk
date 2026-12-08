@@ -15,4 +15,10 @@ test.describe('Customer login', () => {
     await expect(page).toHaveURL(/\/account/);
     await expect(page.getByTestId('nav-menu')).toBeVisible();
   });
+
+  test('config smoke check: baseURL and testIdAttribute resolve', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByTestId('nav-sign-in')).toBeVisible();
+});
+
 });

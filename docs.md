@@ -53,7 +53,7 @@ create a const variable env export --> create an object by calling the required 
     "codegen": "playwright codegen https://practicesoftwaretesting.com"
     },
 
-Objective : defines commands to run the scripts instead of raw playwright commands
+Objective : User defined commands to run the scripts instead of raw playwright commands
 
 Two you'll live in:
 
@@ -112,6 +112,42 @@ Pre-commit hooks must be fast and scoped to staged files, or they get bypassed
 Commit editor settings so the whole team gets the same feedback
 One validate script, run locally and in CI — same gate both places
 
-7. Running the first test (A dry run)-- Login with valid credentials
-  
+7A . Running the first test (A dry run)-- Login with valid credentials
+
+Login spec - 1 test file : Validates login through test.describe(suite) with several test scenarios such as
+login with valid, login with invalid
+
+Experiment on web first assertions -- 
+
+await expect(page.getbyTestID('')).tobeVisible() rather than expect await(page.getbyID("btn").textContent()).tobeVisible()
+Why - the first one asserts the page not the value of the element, second one asserts on the value. 
+This causes flakiness almost always. 
+When the page is asserted returning a promise (1st one), it waits for the element if it doesnt find it at the first run, retries it, it will not fail until any timeout set by the developer. But when a value of the element is asserted, the promise returns a value once -- never waits, never retires and fails on a failed rendering of the page.
+
+EX -
+
+// ✅ Web-first assertion — retries until it passes or times out
+await expect(page.getByTestId('page-title')).toHaveText('Categories');
+
+// ❌ Extract-then-assert — reads once, no retry
+expect(await page.getByTestId('page-title').textContent()).toBe('Categories');
+
+
+7B.
+Autowating faeture of playwright
+Playwright strictly waits for an element to be visible before berforming amy action -
+it looks for an element to be :
+1.Present (in DOM)
+2.visible
+3.static
+4.actionable
+5.Enabled
+
+Experiment on autowaiting can be checked in scratch.spec.ts (a bonus of mini network emulation was learnt context --> .send)
+
+Strict mode
+// Multiple components with same identifiers in the script throws a runtime error
+
+8.A
+
 
